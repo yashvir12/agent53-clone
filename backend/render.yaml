@@ -1,0 +1,28 @@
+# Render Blueprint for the FastAPI backend.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repository.
+# Then set DEMO_PASSWORD (and optionally add a persistent disk, see below).
+services:
+  - type: web
+    name: agent53-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: SEED_DEMO
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+    # Free instances have an ephemeral filesystem: the SQLite database is
+    # recreated (and re-seeded) whenever the service restarts or redeploys.
+    # For persistence, upgrade the plan and attach a disk:
+    #
+    # disk:
+    #   name: route53-data
+    #   mountPath: /data
+    #   sizeGB: 1

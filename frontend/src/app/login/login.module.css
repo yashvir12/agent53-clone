@@ -1,0 +1,192 @@
+.loginPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9fafb;
+  color: #16191f;
+}
+
+:global(.awsui-dark-mode) .loginPage {
+  background-color: #0f1b2a;
+  color: #ebebf0;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+}
+
+.awsLogoLink {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.themeToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #16191f;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.themeToggleBtn:hover {
+  background-color: #f3f4f6;
+}
+
+:global(.awsui-dark-mode) .themeToggleBtn {
+  border-color: #354150;
+  background-color: #161d26;
+  color: #ebebf0;
+}
+
+:global(.awsui-dark-mode) .themeToggleBtn:hover {
+  background-color: #1f2937;
+}
+
+.mainContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px 40px;
+}
+
+.splitCard {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+:global(.awsui-dark-mode) .splitCard {
+  border-color: #2a3441;
+  background-color: #161d26;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 780px) {
+  .splitCard {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formPane {
+  padding: 36px 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heroPane {
+  min-height: 520px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: radial-gradient(
+      circle at 85% 65%,
+      rgba(109, 40, 217, 0.65) 0%,
+      transparent 55%
+    ),
+    linear-gradient(145deg, #0b1320 0%, #111d38 48%, #34166d 100%);
+  color: #ffffff;
+}
+
+@media (max-width: 780px) {
+  .heroPane {
+    min-height: 200px;
+    padding: 28px 24px;
+  }
+}
+
+.heroTitle {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.heroCopy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordInputGrow {
+  flex: 1;
+}
+
+.passwordToggleBtn {
+  margin-left: 8px;
+}
+
+.demoBox {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  font-size: 12.5px;
+  color: #374151;
+  text-align: center;
+}
+
+:global(.awsui-dark-mode) .demoBox {
+  background-color: #1f2937;
+  border-color: #354150;
+  color: #d1d5db;
+}
+
+.dividerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #6b7280;
+  font-size: 12.5px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background-color: #e5e7eb;
+}
+
+:global(.awsui-dark-mode) .dividerRow {
+  color: #9ca3af;
+}
+
+:global(.awsui-dark-mode) .dividerLine {
+  background-color: #354150;
+}
+
+.footerBar {
+  padding: 12px 24px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #5f6b7a;
+}
+
+:global(.awsui-dark-mode) .footerBar {
+  color: #9ca3af;
+}
