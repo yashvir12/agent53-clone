@@ -323,10 +323,9 @@ export function RecordsTable({
       setDraftFilter({ baseKey: urlQueryKey, query: nextQuery });
       if (debounceTimerRef.current !== null) {
         clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
       }
-      debounceTimerRef.current = setTimeout(() => {
-        pushUrlState({ query: nextQuery, page: 1 }, "replace");
-      }, 300);
+      pushUrlState({ query: nextQuery, page: 1 }, "replace");
     },
     [pushUrlState, urlQueryKey],
   );

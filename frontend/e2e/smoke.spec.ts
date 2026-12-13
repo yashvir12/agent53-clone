@@ -47,6 +47,7 @@ test("full-stack Route 53 smoke flow", async ({ page }) => {
   const filterInput = page.getByPlaceholder(/Find records|Filter records/i);
   await filterInput.fill("203.0.113.10");
   await filterInput.press("Enter");
+  await expect(page).toHaveURL(/203\.0\.113\.10/);
   await expect(
     page.getByRole("table", { name: "Records" }).getByText("203.0.113.10"),
   ).toBeVisible();

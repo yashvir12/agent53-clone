@@ -54,6 +54,7 @@ test.describe("Records, tags, wizard, and import/export", () => {
 
     // Clear filter
     await page.getByRole("button", { name: "Clear filters" }).click();
+    await expect(page).not.toHaveURL(/tokens=/);
 
     // Apply PropertyFilter: Record type = A
     await filterInput.click();
@@ -61,6 +62,7 @@ test.describe("Records, tags, wizard, and import/export", () => {
     await page.getByRole("option", { name: "Record type = Equals" }).click();
     await page.getByRole("option", { name: /Record type = A$/ }).click();
     await filterInput.press("Enter");
+    await expect(page).toHaveURL(/tokens=.*type.*A/);
 
     // Page through 3 pages
     await expect(page.getByRole("button", { name: "Page 2" })).toBeVisible();
